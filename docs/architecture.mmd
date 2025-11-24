@@ -1,0 +1,11 @@
+flowchart LR
+    User -->|text + image| FastAPI
+    FastAPI --> VLM[Vision-Language Model (BLIP-2)]
+    FastAPI --> LLM[Large Language Model (LLaMA)]
+    VLM -->|embeddings + caption| LLM
+    LLM --> FastAPI
+    FastAPI --> DB[(Postgres / SQLite)]
+    FastAPI --> Redis[(Redis)] 
+    subgraph "Optional"
+      Redis --> CeleryWorker[Celery Worker]
+    end

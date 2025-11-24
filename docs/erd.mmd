@@ -1,0 +1,19 @@
+erDiagram
+    USERS {
+        integer id PK
+        string email
+        string password_hash
+        datetime created_at
+        datetime updated_at
+    }
+    CONVERSATION_LOGS {
+        integer id PK
+        integer user_id FK
+        text text_query
+        text image_urls
+        text response_text
+        string llm_model_name
+        string vlm_model_name
+        datetime timestamp
+    }
+    USERS ||--o{ CONVERSATION_LOGS : has
